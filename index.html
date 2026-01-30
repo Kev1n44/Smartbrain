@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Mente App - PNL Comercial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #95a5a6;
+            --border-radius: 12px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            transition: background 0.5s ease;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: var(--gray);
+            font-size: 1.2rem;
+        }
+        
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .input-section {
+            width: 100%;
+            max-width: 800px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: transform 0.5s ease, opacity 0.5s ease;
+        }
+        
+        .phone-section {
+            display: none;
+            width: 100%;
+            max-width: 1200px;
+            background-color: transparent;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .input-section h2, .phone-section h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+        
+        .input-group i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--light);
+            border-radius: 8px;
+            resize: vertical;
+            min-height: 120px;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            line-height: 1.5;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            margin-top: 10px;
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+        }
+        
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-center {
+            display: flex;
+            justify-content: center;
+        }
+        
+        .phone {
+            position: relative;
+            background: linear-gradient(135deg, #333 0%, #000 100%);
+            border-radius: 40px;
+            width: 320px;
+            height: 600px;
+            margin: 0 auto 30px;
+            padding: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: transform 0.5s ease;
+        }
+        
+        .phone:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+        
+        .phone-screen {
+            background-color: #f0f0f0;
+            border-radius: 25px;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .phone-status-bar {
+            background-color: #f0f0f0;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            border-top-left-radius: 25px;
+            border-top-right-radius: 25px;
+            font-size: 0.9rem;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .apps-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 20px;
+            height: calc(100% - 50px);
+            overflow-y: auto;
+        }
+        
+        .app {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            padding: 5px;
+        }
+        
+        .app:hover {
+            transform: scale(1.1);
+        }
+        
+        .app-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+            margin-bottom: 5px;
+        }
+        
+        .app-name {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #333;
+            word-wrap: break-word;
+            width: 100%;
+        }
+        
+        .skill-app {
+            background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+        }
+        
+        .knowledge-app {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+        }
+        
+        .belief-app {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+        
+        .fear-app {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+        }
+        
+        .replaced-app {
+            background: linear-gradient(135deg, #f39c12 0%, #d35400 100%);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            position: relative;
+            animation: modalAppear 0.3s ease;
+        }
+        
+        @keyframes modalAppear {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: var(--danger);
+        }
+        
+        .modal-header {
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .modal-body p {
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: var(--primary);
+            display: inline-block;
+            width: 140px;
+            vertical-align: top;
+        }
+        
+        .info-content {
+            display: inline-block;
+            width: calc(100% - 150px);
+            vertical-align: top;
+        }
+        
+        .replacement-section {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid var(--light);
+        }
+        
+        .apps-count {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .count-box {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 120px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .count-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .count-number {
+            font-size: 2rem;
+            font-weight: 700;
+            display: block;
+        }
+        
+        .count-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .skill-count { color: #3498db; }
+        .knowledge-count { color: #2ecc71; }
+        .belief-count { color: #e74c3c; }
+        .fear-count { color: #9b59b6; }
+        
+        .instructions {
+            background-color: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-top: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        .instructions h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .instructions ul {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        .surprise-message {
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #3498db, #2ecc71);
+            color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        
+        .welcome-message {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .welcome-message h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .welcome-message p {
+            color: var(--gray);
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 768px) {
+            .phone {
+                width: 280px;
+                height: 500px;
+            }
+            
+            .apps-container {
+                gap: 15px;
+                padding: 15px;
+            }
+            
+            .app {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .input-section {
+                padding: 20px;
+            }
+            
+            .info-label {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+            
+            .info-content {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-brain"></i> Mi Mente App</h1>
+            <p class="subtitle">Reconoce tus habilidades, conocimientos, creencias y miedos dentro del proceso comercial</p>
+        </header>
+        
+        <div class="welcome-message">
+            <h2>¡Demos lugar a los elementos más importantes de la PNL comercial!</h2>
+            <p>En este ejercicio, identificarás los elementos clave de tu mente comercial. Al completar los siguientes campos, descubrirás cómo cada habilidad, conocimiento, creencia o miedo se convierte en algo que va más allá de lo que crees. ¡Es momento de hacernos cargo de lo que no reconocíamos!</p>
+        </div>
+        
+        <div class="app-container">
+            <div id="inputSection" class="input-section">
+                <h2><i class="fas fa-edit"></i> Ingresa tus elementos comerciales</h2>
+                
+                <div class="input-group">
+                    <label for="skills"><i class="fas fa-star"></i> Habilidades comerciales más destacadas que tengo</label>
+                    <textarea id="skills" placeholder="Ejemplo: 
+Comunicación efectiva con clientes
+Capacidad de persuasión
+Empatía para entender necesidades
+Resiliencia ante rechazos
+Creatividad en propuestas de valor"></textarea>
+                </div>
+                
+                <div class="input-group">
+                    <label for="knowledge"><i class="fas fa-book"></i> Conocimientos comerciales más amplios que tengo</label>
+                    <textarea id="knowledge" placeholder="Ejemplo: 
+Conocimiento profundo del producto
+Técnicas de cierre de ventas
+Manejo de objeciones comunes
+Segmentación de mercado
+Planificación de visitas comerciales"></textarea>
+                </div>
+                
+                <div class="input-group">
+                    <label for="beliefs"><i class="fas fa-ban"></i> Creencias que en ocasiones obstaculizan el proceso de venta</label>
+                    <textarea id="beliefs" placeholder="Ejemplo: 
+No soy lo suficientemente bueno para vender productos premium
+La gente no confía en los vendedores
+Solo los extrovertidos tienen éxito en ventas
+El precio es siempre el factor más importante"></textarea>
+                </div>
+                
+                <div class="input-group">
+                    <label for="fears"><i class="fas fa-exclamation-triangle"></i> Miedos o temores que siento cuando ejerzo como comercial</label>
+                    <textarea id="fears" placeholder="Ejemplo: 
+Miedo al rechazo constante
+Temor a no alcanzar las metas mensuales
+Ansiedad antes de presentaciones importantes
+Miedo a parecer insistente o molesto"></textarea>
+                </div>
+                
+                <div class="btn-center">
+                    <button id="saveCharacteristics" class="btn btn-success">
+                        <i class="fas fa-save"></i> Guardar características comerciales
+                    </button>
+                </div>
+            </div>
+            
+            <div id="phoneSection" class="phone-section">
+                <div class="surprise-message">
+                    <h3><i class="fas fa-mobile-alt"></i> ¿Te habías imaginado tu mente como un smartphone?</h3>
+                    <p>Estas son las aplicaciones que tienes instaladas en tu mente comercial. Cada una representa un elemento que ingresaste.</p>
+                </div>
+                
+                <h2><i class="fas fa-mobile-alt"></i> Tu Mente como Smartphone</h2>
+                
+                <div class="phone">
+                    <div class="phone-screen">
+                        <div class="phone-status-bar">
+                            <span>Mi Mente App</span>
+                            <span>100%</span>
+                        </div>
+                        
+                        <div class="apps-container" id="appsContainer">
+                            <!-- Las aplicaciones se generarán aquí -->
+                            <div class="default-message">
+                                <p>Las aplicaciones aparecerán aquí después de guardar tus características</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="apps-count">
+                    <div class="count-box">
+                        <span class="count-number skill-count" id="skillCount">0</span>
+                        <span class="count-label">Habilidades</span>
+                    </div>
+                    <div class="count-box">
+                        <span class="count-number knowledge-count" id="knowledgeCount">0</span>
+                        <span class="count-label">Conocimientos</span>
+                    </div>
+                    <div class="count-box">
+                        <span class="count-number belief-count" id="beliefCount">0</span>
+                        <span class="count-label">Creencias</span>
+                    </div>
+                    <div class="count-box">
+                        <span class="count-number fear-count" id="fearCount">0</span>
+                        <span class="count-label">Miedos</span>
+                    </div>
+                </div>
+                
+                <div class="instructions">
+                    <h3><i class="fas fa-info-circle"></i> ¿Cómo usar tu teléfono mental?</h3>
+                    <ul>
+                        <li><strong>Habilidades (apps azules)</strong> y <strong>Conocimientos (apps verdes)</strong> son recursos positivos que puedes usar a tu favor.</li>
+                        <li><strong>Creencias limitantes (apps rojas)</strong> y <strong>Miedos (apps moradas)</strong> son elementos que puedes "desinstalar".</li>
+                        <li>Haz clic en cualquier aplicación para ver sus detalles.</li>
+                        <li>Para las creencias y miedos, puedes escribir un reemplazo positivo y "desinstalar" la aplicación.</li>
+                        <li>Al desinstalar, la app se transformará en una aplicación naranja con un nuevo nombre y función positiva.</li>
+                    </ul>
+                </div>
+                
+                <div class="btn-center">
+                    <button id="editCharacteristics" class="btn">
+                        <i class="fas fa-edit"></i> Editar características
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal para mostrar detalles de la app -->
+    <div id="appModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Título de la App</h3>
+            </div>
+            <div class="modal-body">
+                <p><span class="info-label">Tipo:</span> <span class="info-content" id="modalType">Habilidad</span></p>
+                <p><span class="info-label" id="modalOriginalLabel">Descripción:</span> <span class="info-content" id="modalDescription">Descripción del elemento</span></p>
+                <p><span class="info-label" id="modalEffectLabel">Ventaja:</span> <span class="info-content" id="modalEffect">Efecto positivo o negativo</span></p>
+                
+                <!-- Nuevo apartado para mostrar el nuevo enfoque de apps desinstaladas -->
+                <div id="newApproachSection" style="display: none; margin-top: 15px; padding: 15px; background-color: #f9f9f9; border-radius: 8px; border-left: 4px solid #f39c12;">
+                    <p><span class="info-label">Nuevo enfoque:</span> <span class="info-content" id="modalNewApproach">Texto del nuevo enfoque</span></p>
+                </div>
+                
+                <!-- Sección para reemplazar creencias y miedos -->
+                <div id="replacementSection" class="replacement-section" style="display: none;">
+                    <p><span class="info-label">Reemplazar con:</span></p>
+                    <textarea id="replacementText" placeholder="Escribe aquí una creencia o pensamiento positivo que reemplace este elemento limitante..."></textarea>
+                    <div style="text-align: center; margin-top: 15px;">
+                        <button id="uninstallBtn" class="btn btn-danger">
+                            <i class="fas fa-trash-alt"></i> Desinstalar y Reemplazar
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Mensaje para apps positivas -->
+                <div id="positiveMessage" style="margin-top: 20px; padding: 15px; background-color: #f0f9f0; border-radius: 8px; border-left: 4px solid #2ecc71; display: none;">
+                    <p><i class="fas fa-check-circle" style="color: #2ecc71; margin-right: 10px;"></i> Esta es una aplicación positiva que puedes usar a tu favor.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Datos iniciales de ejemplo (vacíos para que el usuario complete)
+        const sampleData = {
+            skills: "",
+            knowledge: "",
+            beliefs: "",
+            fears: ""
+        };
+        
+        // Cargar datos de ejemplo (vacíos)
+        document.getElementById('skills').value = sampleData.skills;
+        document.getElementById('knowledge').value = sampleData.knowledge;
+        document.getElementById('beliefs').value = sampleData.beliefs;
+        document.getElementById('fears').value = sampleData.fears;
+        
+        // Variables globales
+        let apps = [];
+        let currentAppId = null;
+        
+        // Nombres creativos para aplicaciones
+        const appNameGenerators = {
+            skills: [
+                "VentasPro", "ClienteConnect", "PersuadeMaster", "ResilienciaMax", 
+                "EmpatíaApp", "ComunicaPlus", "NegociaTool", "CierreExpress",
+                "ConfianzaApp", "EscuchaActiva", "PropuestaValue", "RelacionApp"
+            ],
+            knowledge: [
+                "ProductoExpert", "MercadoScan", "TécnicasPro", "PlanificaSales",
+                "ObjecionesSolver", "SegmentApp", "EstrategiaPlus", "Conocimiento360",
+                "CompetenciaScan", "TendenciasApp", "DatosVentas", "PerfilCliente"
+            ],
+            beliefs: [
+                "AutoLimitador", "DudaCrónica", "ConfianzaBaja", "MenteNegativa",
+                "BarreraMental", "FiltroTóxico", "PercepciónErr", "AutoSabotaje",
+                "CreenciasViejas", "MentalidadFija", "ObstáculoApp", "LimitaciónOS"
+            ],
+            fears: [
+                "RechazoAlert", "AnsiedadApp", "MiedoTool", "TemorCrónico",
+                "InseguridadOS", "PánicoVentas", "EvitaciónApp", "PreocupaciónMax",
+                "FracasoApp", "JuicioApp", "ErrorAlert", "IncompetenciaOS"
+            ],
+            replaced: [
+                "ConfianzaPlus", "MentalidadPro", "ActitudPositiva", "AutoestimaApp",
+                "PoderPersonal", "CreenciasSalud", "MenteAbierta", "PotencialMax",
+                "LibertadApp", "OportunidadOS", "CrecimientoApp", "PositividadTool"
+            ]
+        };
+        
+        // Ventajas para habilidades y conocimientos
+        const advantages = [
+            "Te permite conectar mejor con los clientes",
+            "Aumenta tu efectividad en el proceso de venta",
+            "Mejora tu capacidad para cerrar negocios",
+            "Te ayuda a diferenciarte de la competencia",
+            "Incrementa tu confianza y seguridad personal",
+            "Facilita la construcción de relaciones duraderas",
+            "Optimiza tu tiempo y esfuerzo en cada venta",
+            "Te permite adaptarte a diferentes tipos de clientes",
+            "Potencia tu capacidad para resolver problemas",
+            "Te ayuda a identificar oportunidades de venta"
+        ];
+        
+        // Consecuencias para creencias y miedos
+        const consequences = [
+            "Limita tu potencial de crecimiento",
+            "Genera ansiedad y estrés innecesario",
+            "Disminuye tu confianza en ti mismo",
+            "Te impide intentar nuevas estrategias",
+            "Crea una barrera mental con los clientes",
+            "Reduce tu motivación y entusiasmo",
+            "Te hace evitar situaciones desafiantes",
+            "Afecta negativamente tus resultados",
+            "Te mantiene en tu zona de confort",
+            "Dificulta tu desarrollo profesional"
+        ];
+        
+        // Función para generar nombres creativos
+        function generateAppName(type, index) {
+            const names = appNameGenerators[type];
+            return names[index % names.length];
+        }
+        
+        // Función para dividir texto en elementos
+        function parseText(text) {
+            return text.split('\n')
+                .map(item => item.trim())
+                .filter(item => item.length > 0 && !item.startsWith('-') && !item.startsWith('Ejemplo:'))
+                .map(item => item.replace(/^- /, '')); // Eliminar guiones al inicio si existen
+        }
+        
+        // Función para generar ventaja o consecuencia aleatoria
+        function generateEffect(type) {
+            if (type === 'skill' || type === 'knowledge') {
+                return advantages[Math.floor(Math.random() * advantages.length)];
+            } else {
+                return consequences[Math.floor(Math.random() * consequences.length)];
+            }
+        }
+        
+        // Función para crear objetos app
+        function createApps() {
+            apps = [];
+            
+            // Obtener textos de los textareas
+            const skillsText = document.getElementById('skills').value;
+            const knowledgeText = document.getElementById('knowledge').value;
+            const beliefsText = document.getElementById('beliefs').value;
+            const fearsText = document.getElementById('fears').value;
+            
+            // Parsear y crear apps para habilidades
+            const skills = parseText(skillsText);
+            skills.forEach((skill, index) => {
+                apps.push({
+                    id: `skill-${index}`,
+                    type: 'skill',
+                    originalText: skill,
+                    name: generateAppName('skills', index),
+                    effect: generateEffect('skill'),
+                    replaced: false
+                });
+            });
+            
+            // Parsear y crear apps para conocimientos
+            const knowledge = parseText(knowledgeText);
+            knowledge.forEach((know, index) => {
+                apps.push({
+                    id: `knowledge-${index}`,
+                    type: 'knowledge',
+                    originalText: know,
+                    name: generateAppName('knowledge', index),
+                    effect: generateEffect('knowledge'),
+                    replaced: false
+                });
+            });
+            
+            // Parsear y crear apps para creencias
+            const beliefs = parseText(beliefsText);
+            beliefs.forEach((belief, index) => {
+                apps.push({
+                    id: `belief-${index}`,
+                    type: 'belief',
+                    originalText: belief,
+                    name: generateAppName('beliefs', index),
+                    effect: generateEffect('belief'),
+                    replaced: false,
+                    replacementText: ''
+                });
+            });
+            
+            // Parsear y crear apps para miedos
+            const fears = parseText(fearsText);
+            fears.forEach((fear, index) => {
+                apps.push({
+                    id: `fear-${index}`,
+                    type: 'fear',
+                    originalText: fear,
+                    name: generateAppName('fears', index),
+                    effect: generateEffect('fear'),
+                    replaced: false,
+                    replacementText: ''
+                });
+            });
+            
+            // Actualizar contadores
+            updateCounters();
+            
+            // Renderizar apps
+            renderApps();
+        }
+        
+        // Función para renderizar las apps en el celular
+        function renderApps() {
+            const container = document.getElementById('appsContainer');
+            container.innerHTML = '';
+            
+            if (apps.length === 0) {
+                container.innerHTML = '<p style="text-align: center; padding: 40px; color: #666;">No hay aplicaciones generadas. Por favor, ingresa algunos elementos en los campos.</p>';
+                return;
+            }
+            
+            apps.forEach(app => {
+                const appElement = document.createElement('div');
+                appElement.className = 'app';
+                appElement.dataset.id = app.id;
+                appElement.title = `Haz clic para ver detalles de ${app.name}`;
+                
+                // Determinar clase CSS según tipo
+                let typeClass = '';
+                let icon = '';
+                
+                if (app.replaced) {
+                    typeClass = 'replaced-app';
+                    icon = '<i class="fas fa-sync-alt"></i>';
+                } else {
+                    switch(app.type) {
+                        case 'skill':
+                            typeClass = 'skill-app';
+                            icon = '<i class="fas fa-star"></i>';
+                            break;
+                        case 'knowledge':
+                            typeClass = 'knowledge-app';
+                            icon = '<i class="fas fa-book"></i>';
+                            break;
+                        case 'belief':
+                            typeClass = 'belief-app';
+                            icon = '<i class="fas fa-ban"></i>';
+                            break;
+                        case 'fear':
+                            typeClass = 'fear-app';
+                            icon = '<i class="fas fa-exclamation-triangle"></i>';
+                            break;
+                    }
+                }
+                
+                appElement.innerHTML = `
+                    <div class="app-icon ${typeClass}">
+                        ${icon}
+                    </div>
+                    <div class="app-name">${app.name}</div>
+                `;
+                
+                // Añadir evento de clic
+                appElement.addEventListener('click', () => openAppModal(app.id));
+                
+                container.appendChild(appElement);
+            });
+        }
+        
+        // Función para actualizar contadores
+        function updateCounters() {
+            const skillCount = apps.filter(app => app.type === 'skill' && !app.replaced).length;
+            const knowledgeCount = apps.filter(app => app.type === 'knowledge' && !app.replaced).length;
+            const beliefCount = apps.filter(app => app.type === 'belief' && !app.replaced).length;
+            const fearCount = apps.filter(app => app.type === 'fear' && !app.replaced).length;
+            const replacedCount = apps.filter(app => app.replaced).length;
+            
+            document.getElementById('skillCount').textContent = skillCount;
+            document.getElementById('knowledgeCount').textContent = knowledgeCount;
+            document.getElementById('beliefCount').textContent = beliefCount;
+            document.getElementById('fearCount').textContent = fearCount;
+        }
+        
+        // Función para abrir el modal con detalles de la app
+        function openAppModal(appId) {
+            const app = apps.find(a => a.id === appId);
+            if (!app) return;
+            
+            currentAppId = appId;
+            
+            // Configurar modal según tipo de app
+            const modalTitle = document.getElementById('modalTitle');
+            const modalType = document.getElementById('modalType');
+            const modalDescription = document.getElementById('modalDescription');
+            const modalEffect = document.getElementById('modalEffect');
+            const modalEffectLabel = document.getElementById('modalEffectLabel');
+            const modalOriginalLabel = document.getElementById('modalOriginalLabel');
+            const replacementSection = document.getElementById('replacementSection');
+            const positiveMessage = document.getElementById('positiveMessage');
+            const newApproachSection = document.getElementById('newApproachSection');
+            const modalNewApproach = document.getElementById('modalNewApproach');
+            
+            modalTitle.textContent = app.name;
+            modalDescription.textContent = app.originalText;
+            modalEffect.textContent = app.effect;
+            
+            // Ocultar todas las secciones primero
+            replacementSection.style.display = 'none';
+            positiveMessage.style.display = 'none';
+            newApproachSection.style.display = 'none';
+            
+            // Configurar según tipo
+            if (app.replaced) {
+                modalType.textContent = "Aplicación Transformada";
+                modalOriginalLabel.textContent = "Creencia/Miedo original:";
+                modalEffectLabel.textContent = "Beneficio del cambio:";
+                newApproachSection.style.display = 'block';
+                modalNewApproach.textContent = app.replacementText || "(No se especificó un nuevo enfoque)";
+                positiveMessage.style.display = 'block';
+                positiveMessage.innerHTML = `<p><i class="fas fa-check-circle" style="color: #2ecc71; margin-right: 10px;"></i> ¡Excelente! Has reemplazado una creencia limitante por una más útil. Este nuevo enfoque te ayudará en tu proceso comercial.</p>`;
+            } else if (app.type === 'skill' || app.type === 'knowledge') {
+                modalType.textContent = app.type === 'skill' ? "Habilidad Comercial" : "Conocimiento Comercial";
+                modalOriginalLabel.textContent = "Descripción:";
+                modalEffectLabel.textContent = "Ventaja:";
+                positiveMessage.style.display = 'block';
+                positiveMessage.innerHTML = `<p><i class="fas fa-check-circle" style="color: #2ecc71; margin-right: 10px;"></i> Esta es una aplicación positiva que puedes usar a tu favor. Recuerda activarla en tus procesos comerciales.</p>`;
+            } else {
+                modalType.textContent = app.type === 'belief' ? "Creencia Limitante" : "Miedo/Temor";
+                modalOriginalLabel.textContent = "Descripción:";
+                modalEffectLabel.textContent = "Consecuencia:";
+                replacementSection.style.display = 'block';
+                
+                // Si ya tiene texto de reemplazo, mostrarlo
+                if (app.replacementText) {
+                    document.getElementById('replacementText').value = app.replacementText;
+                } else {
+                    document.getElementById('replacementText').value = '';
+                }
+            }
+            
+            // Mostrar modal
+            document.getElementById('appModal').style.display = 'flex';
+        }
+        
+        // Función para desinstalar/reemplazar una app
+        function uninstallApp() {
+            const appId = currentAppId;
+            const replacementText = document.getElementById('replacementText').value.trim();
+            
+            if (!replacementText) {
+                alert('Por favor, escribe un pensamiento positivo para reemplazar esta creencia/miedo.');
+                return;
+            }
+            
+            // Encontrar la app
+            const appIndex = apps.findIndex(a => a.id === appId);
+            if (appIndex === -1) return;
+            
+            // Marcar como reemplazada y actualizar
+            apps[appIndex].replaced = true;
+            apps[appIndex].replacementText = replacementText;
+            
+            // Generar nuevo nombre
+            const replacedCount = apps.filter(a => a.replaced).length;
+            apps[appIndex].name = generateAppName('replaced', replacedCount);
+            
+            // Generar nuevo efecto positivo
+            apps[appIndex].effect = advantages[Math.floor(Math.random() * advantages.length)];
+            
+            // Cerrar modal
+            closeModal();
+            
+            // Actualizar vista
+            updateCounters();
+            renderApps();
+            
+            // Mostrar mensaje de éxito
+            showNotification('¡Aplicación desinstalada y reemplazada exitosamente!');
+        }
+        
+        // Función para mostrar notificación
+        function showNotification(message) {
+            // Crear elemento de notificación
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background-color: #2ecc71;
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 1000;
+                animation: slideIn 0.3s ease;
+            `;
+            
+            // Agregar estilos de animación
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            notification.innerHTML = `<i class="fas fa-check-circle" style="margin-right: 10px;"></i> ${message}`;
+            document.body.appendChild(notification);
+            
+            // Eliminar notificación después de 3 segundos
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+        
+        // Función para cerrar el modal
+        function closeModal() {
+            document.getElementById('appModal').style.display = 'none';
+            currentAppId = null;
+        }
+        
+        // Función para mostrar la sección del teléfono
+        function showPhoneSection() {
+            // Validar que se haya ingresado al menos un elemento
+            const skillsText = document.getElementById('skills').value;
+            const knowledgeText = document.getElementById('knowledge').value;
+            const beliefsText = document.getElementById('beliefs').value;
+            const fearsText = document.getElementById('fears').value;
+            
+            if (!skillsText && !knowledgeText && !beliefsText && !fearsText) {
+                alert('Por favor, ingresa al menos un elemento en alguna de las categorías para poder generar las aplicaciones.');
+                return;
+            }
+            
+            // Ocultar sección de entrada con animación
+            const inputSection = document.getElementById('inputSection');
+            inputSection.style.transform = 'translateY(-20px)';
+            inputSection.style.opacity = '0';
+            
+            setTimeout(() => {
+                inputSection.style.display = 'none';
+                
+                // Mostrar sección del teléfono
+                const phoneSection = document.getElementById('phoneSection');
+                phoneSection.style.display = 'block';
+                
+                // Crear aplicaciones
+                createApps();
+                
+                // Cambiar fondo para un efecto más dramático
+                document.body.style.background = 'linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%)';
+                
+                // Desplazarse a la sección del teléfono
+                phoneSection.scrollIntoView({ behavior: 'smooth' });
+            }, 500);
+        }
+        
+        // Función para volver a la sección de entrada
+        function showInputSection() {
+            // Ocultar sección del teléfono
+            const phoneSection = document.getElementById('phoneSection');
+            phoneSection.style.display = 'none';
+            
+            // Mostrar sección de entrada
+            const inputSection = document.getElementById('inputSection');
+            inputSection.style.display = 'block';
+            
+            // Restablecer animación
+            setTimeout(() => {
+                inputSection.style.transform = 'translateY(0)';
+                inputSection.style.opacity = '1';
+            }, 10);
+            
+            // Restablecer fondo
+            document.body.style.background = 'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)';
+            
+            // Desplazarse a la sección de entrada
+            inputSection.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Event Listeners
+        document.getElementById('saveCharacteristics').addEventListener('click', showPhoneSection);
+        document.getElementById('editCharacteristics').addEventListener('click', showInputSection);
+        document.getElementById('uninstallBtn').addEventListener('click', uninstallApp);
+        
+        // Cerrar modal al hacer clic en la X
+        document.querySelector('.close-modal').addEventListener('click', closeModal);
+        
+        // Cerrar modal al hacer clic fuera del contenido
+        window.addEventListener('click', (event) => {
+            const modal = document.getElementById('appModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+        
+        // Prevenir envío del formulario al presionar Enter en los textareas
+        document.querySelectorAll('textarea').forEach(textarea => {
+            textarea.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && e.ctrlKey) {
+                    e.preventDefault();
+                    showPhoneSection();
+                }
+            });
+        });
+        
+        // Mensaje inicial
+        console.log('Aplicación de PNL para asesores comerciales cargada. ¡Lista para usar!');
+    </script>
+</body>
+</html>
